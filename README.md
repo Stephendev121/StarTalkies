@@ -1,40 +1,51 @@
-# STAR TALKIES - Movie Review App
+# 🎬 Star Talkies - Movie Review App
 
-A movie browsing and review web application built with React. Users can explore trending and popular movies, search, filter by genre/year/rating, and view detailed information.
+Star Talkies is a movie discovery and review web app. Users can explore trending movies, search for movies, filter by genre, year and rating, view movie details and add reviews.
+
+**Live Demo:** https://startalkies.netlify.app/
 
 ## Features
 
-- Home page loads Trending + Popular movies from TMDB API
-- Live search with debounce
-- Filter by Genre, Year, Minimum Rating
-- Sort by Popularity, Rating, Newest
-- Movie Detail page with overview, rating, release date
-- Responsive design for mobile and desktop
+- Trending and Popular Movies from TMDB API
+- Search movies by name
+- Filter by Genre, Year and Minimum Rating
+- Sort by Popularity, Rating and Newest
+- Movie Details with Poster, Rating, Overview and Release Date
+- Add and View Movie Reviews
+- Fully Responsive for Mobile and Desktop
 
 ## Tech Stack
 
-- React (Vite)
+- React + Vite
 - Tailwind CSS
 - TMDB API
+- Netlify for Deployment
 
 ## Project Structure
+```
+StarTalkies/
+├── src/
+│   ├── components/
+│   │   ├── MovieCard.jsx
+│   │   ├── MovieDetail.jsx
+│   │   ├── SearchBar.jsx
+│   │   └── FilterBar.jsx
+│   ├── services/
+│   │   └── tmdb.js
+│   ├── App.jsx
+│   └── main.jsx
+├── .env
+├── package.json
+└── README.md
+```
 
-- src/App.jsx - Main app and home page logic
-- src/services/tmdb.js - All API calls
-- src/components/ - MovieCard, MovieDetail, SearchBar, FilterBar
 
-## How to Run Locally
+## How to Run This Project
 
-1. Clone repo: git clone https://github.com/Stephendev121/StarTalkies
-2. Install: npm install
-3. Create .env file in root and add: VITE_TMDB_API_KEY=fc01129dc6efd5f581c14aefa296b6c3
-4. Run: npm run dev
-5. Open http://localhost:5173
+1. Clone the project
+```bash
+git clone https://github.com/Stephendev121/StarTalkies
+cd StarTalkies
 
-## API Used
-
-TMDB API - https://api.themoviedb.org/3
-
-## Author
-
+Author
 Stephen K
