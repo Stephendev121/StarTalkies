@@ -19,24 +19,24 @@ export default function App() {
 
   useEffect(() => {
     const loadMovies = async () => {
-      try {
-        setLoading(true);
-        setError("");
-        const [trending, popular] = await Promise.all([fetchTrending(), fetchMovies()]);
-        const allMovies = [...trending, ...popular];
-        const uniqueMovies = Array.from(new Map(allMovies.map(m => [m.id, m])).values());
-        
-        if (uniqueMovies.length === 0) {
-          setError("Failed to load movies. Please check your API Key in .env file and internet connection.");
+        try {
+          setLoading(true);
+          setError("");
+          const [trending, popular] = await Promise.all([fetchTrending(), fetchMovies()]);
+          const allMovies = [...trending, ...popular];
+          const uniqueMovies = Array.from(new Map(allMovies.map(m => [m.id, m])).values());
+          
+          if (uniqueMovies.length === 0) {
+            setError("No movies returned from TMDB. Please check your API Key.");
+          }
+          setMovies(uniqueMovies);
+          setFilteredMovies(uniqueMovies);
+        } catch (err) {
+          console.error("Error loading movies:", err);
+          setError(err.message || "Failed to load movies. Please check your API Key in .env file.");
+        } finally {
+          setLoading(false);
         }
-        setMovies(uniqueMovies);
-        setFilteredMovies(uniqueMovies);
-      } catch (err) {
-        console.error("Error loading movies:", err);
-        setError("Something went wrong while loading movies. Please try again.");
-      } finally {
-        setLoading(false);
-      }
     };
     loadMovies();
   }, []);
